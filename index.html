@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currency Converter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Currency Converter</h1>
+      <p class="subtitle">Real-time global exchange rates</p>
+    </header>
+
+    <form id="converter-form" novalidate>
+      <div class="amount">
+        <label for="amount-input">Enter Amount</label>
+        <input
+          id="amount-input"
+          type="number"
+          value="100"
+          min="0"
+          step="any"
+          inputmode="decimal"
+          placeholder="100"
+          required
+        />
+      </div>
+
+      <div class="dropdown">
+        <div class="select-group from">
+          <label for="from-select">From</label>
+          <div class="select-container">
+            <img
+              id="from-flag"
+              src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/us.svg"
+              alt="USD flag"
+            />
+            <select id="from-select" name="from" aria-label="From currency"></select>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="swap-btn"
+          class="swap-btn"
+          aria-label="Swap currencies"
+          title="Swap currencies"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 16V4M7 4L3 8M7 4l4 4" />
+            <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+          </svg>
+        </button>
+
+        <div class="select-group to">
+          <label for="to-select">To</label>
+          <div class="select-container">
+            <img
+              id="to-flag"
+              src="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/pk.svg"
+              alt="PKR flag"
+            />
+            <select id="to-select" name="to" aria-label="To currency"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-box" aria-live="polite">
+        <div id="msg" class="msg">Loading exchange rate...</div>
+        <div id="rate-meta" class="rate-meta"></div>
+      </div>
+
+      <button type="submit" id="submit-btn" class="submit-btn">
+        Get Exchange Rate
+      </button>
+    </form>
+  </main>
+
+  <script src="codes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
